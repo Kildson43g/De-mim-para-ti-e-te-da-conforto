@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Pra quando o coração cansar — Carta</title>
+  <style>
+    body{
+      margin:0;
+      background:linear-gradient(180deg,#0c0e10,#050607 80%);
+      color:#fff;
+      font-family:'Inter',sans-serif;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      min-height:100vh;
+      padding:40px;
+      background-image:url('https://i.imgur.com/z6v3p1y.png');
+      background-size:cover;
+      background-attachment:fixed;
+    }
+    .card{
+      max-width:750px;
+      background:rgba(255,255,255,0.05);
+      padding:30px;
+      border-radius:14px;
+      box-shadow:0 8px 30px rgba(0,0,0,0.6);
+      backdrop-filter:blur(8px);
+    }
+    h1{color:#d6a86a;margin-bottom:10px;}
+    .subtitle{color:#c2c5ca;margin-bottom:25px;}
+    p{font-size:18px;line-height:1.6;margin:12px 0;opacity:0;}
+    .signature{margin-top:25px;color:#d6a86a;font-weight:600;}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Pra quando o coração cansar</h1>
+    <div class="subtitle">Um espaço pra tu respirar um pouco — de alguém que se importa.</div>
+    <div id="poem"></div>
+    <div class="signature">— Zidane ♥</div>
+  </div>
+
+  <audio id="bgAudio" autoplay loop>
+    <source src="https://cdn.pixabay.com/download/audio/2023/03/15/audio_b7a9bfa730.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const texto = [
+      "Ei,",
+      "eu sei que às vezes o dia pesa mais do que devia.",
+      "Tem hora que a gente tenta sorrir, mas parece que o mundo tá meio fora de lugar, sabe?",
+      "E mesmo sem querer, tudo parece perder um pouco da cor.",
+      "",
+      "Eu não quero te encher de palavras bonitas agora,",
+      "só quero que tu saiba que eu tô aqui.",
+      "Não porque eu preciso estar, mas porque eu quero — porque me importo contigo de verdade.",
+      "",
+      "Se hoje tu não quiser falar nada, tudo bem.",
+      "Eu posso só ficar aqui, te ouvindo respirar, deixando o tempo passar devagar.",
+      "Porque às vezes o que a gente precisa não é de conselhos, é só de alguém que fique.",
+      "",
+      "Tu tem um jeito bonito de ser, mesmo quando tá triste.",
+      "E se eu pudesse, te mostrava o quanto ainda existe calma esperando por ti.",
+      "",
+      "Mesmo que o dia tenha sido difícil, mesmo que o coração esteja cansado,",
+      "as coisas vão se ajeitar — uma por uma, no tempo certo.",
+      "",
+      "E até lá, eu fico.",
+      "Pra te lembrar que tu não tá sozinha.",
+      "Pra cuidar de ti, do jeito que eu sei — com carinho e presença.",
+      "",
+      "Então se hoje o dia for só silêncio, deixa que eu te acompanho nele.",
+      "Sem pressa, sem fingir que tá tudo bem.",
+      "Só eu e tu, deixando o tempo fazer o resto.",
+      "",
+      "— Zidane"
+    ];
+
+    const poem = document.getElementById("poem");
+    async function escrever(){
+      for(let linha of texto){
+        const p = document.createElement("p");
+        poem.appendChild(p);
+        for(let i=0;i<linha.length;i++){
+          p.textContent += linha[i];
+          await new Promise(r=>setTimeout(r,20));
+        }
+        p.style.opacity=1;
+        await new Promise(r=>setTimeout(r,200));
+      }
+    }
+    escrever();
+  </script>
+</body>
+</html>
